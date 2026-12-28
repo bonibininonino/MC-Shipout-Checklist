@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Machine Pre-Shipment Checklist</title>
+<meta name="claude:search" content="A machine pre-shipment checklist log. Register units, tick check items, attach photos and export PDF, Word or Excel reports. Phone-friendly inspection tracker.">
+<style>
+:root{--bg:#eef1f3;--card:#fff;--ink:#14232e;--mute:#5d6d79;--line:#c9d2d9;--acc:#0b5c8c;--ok:#18794e;--warn:#b45309;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101a21;--card:#18252e;--ink:#e6edf1;--mute:#9aabb7;--line:#32444f;--acc:#62b4e3;--ok:#5bc78f;--warn:#f0a44b;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header,main{max-width:900px;margin:auto;padding:12px}
+h1{font-size:22px;margin:0 0 8px}h2{font-size:16px;margin:0 0 8px}
+button,input,select,textarea,.btn{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 10px;text-decoration:none}
+button,.btn{cursor:pointer;display:inline-block}.pri{background:var(--acc);color:var(--card);border-color:var(--acc)}
+input,select,textarea{width:100%;min-width:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:10px;overflow-x:auto}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}.row>input,.row>select{flex:1 1 160px;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}label{color:var(--mute);font-size:13px}
+.item{border-top:1px solid var(--line);padding:6px 0}.item .t{flex:1 1 180px}
+progress{width:100%;accent-color:var(--ok)}.ok{color:var(--ok)}.no{color:var(--warn)}
+img{max-width:100%}.ph{display:inline-block;width:150px;vertical-align:top;margin:4px}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:6px;text-align:left;vertical-align:top;word-break:break-word}
+#report{display:none}
+@media print{:root{--ink:#000;--card:#fff;--line:#999;--bg:#fff;--mute:#333;--ok:#146c43;--warn:#9a4a00}header,main{display:none}#report{display:block}.sec{break-inside:avoid}.ph{width:31%}@page{size:A4;margin:14mm}}
+.stamp{border:4px double currentColor;display:inline-block;padding:6px 14px;font-weight:700;font-size:20px}
+button,.btn,input,select,summary{min-height:44px}input,select,textarea{font-size:16px}summary{line-height:44px}
+header{position:sticky;top:0;background:var(--bg);z-index:2}
+.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:2px solid var(--acc)}.file{flex:1;text-align:center;line-height:26px}
+.ph img{width:100%;height:110px;object-fit:cover}
+@media(max-width:600px){h1{font-size:18px}header .row{flex-wrap:nowrap}header button{flex:1}.row>button{flex:1}.ph{width:calc(50% - 8px)}}
+.big{width:100%;font-size:18px;font-weight:600;padding:14px;margin-bottom:8px;text-align:left}.big.pri{text-align:center}.it{flex-wrap:nowrap}.it input{flex:1}.it button{flex:0 0 48px}
+.chk{display:flex;gap:12px;align-items:center;min-height:44px;flex:1;color:var(--ink);font-size:15px}.chk input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--ok)}.item{display:flex;flex-wrap:wrap;align-items:flex-start}.more>summary{list-style:none;min-width:44px;text-align:center}.more[open]{flex-basis:100%}details>summary{cursor:pointer}details[data-sec]>summary span{float:right;color:var(--mute)}h1{font-size:18px}
+.grp{border:1px solid var(--line);border-radius:6px;padding:0 10px;margin-bottom:8px}.grp>summary{line-height:1.4;padding:10px 0}.unit{border-top:1px solid var(--line);padding:6px 0}
+#cam{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column;justify-content:flex-end;padding:12px}#cam video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}#cam button{flex:1;min-height:56px}
+#dlg{position:fixed;inset:0;z-index:20;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px}#dlg .box{width:100%;max-width:420px}.item>button{min-width:52px}.pics{flex-basis:100%}
+:root[data-theme="light"]{--bg:#eef1f3;--card:#fff;--ink:#14232e;--mute:#5d6d79;--line:#c9d2d9;--acc:#0b5c8c;--ok:#18794e;--warn:#b45309;color-scheme:light}
+:root[data-theme="dark"]{--bg:#101a21;--card:#18252e;--ink:#e6edf1;--mute:#9aabb7;--line:#32444f;--acc:#62b4e3;--ok:#5bc78f;--warn:#f0a44b;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}header{top:env(safe-area-inset-top,0px)}#cam,#dlg{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+</style></head><body>
+<header><h1>Machine Pre-Shipment Checklist</h1><div class="row"><button data-a="log">Machine log</button><button data-a="tpl">Templates</button><button data-a="data">Backup</button></div></header>
+<main id="app">Loading…</main>
+<script>
+const PS8=`# 1. Backup PLC program (after clearing all adjustment flags)
+Main PLC
+Main PLC data memory
+Laser PLC
+Laser PLC data memory
+Network Configurator
+Safety GC Configurator
+# 2. Program step & cycle time
+Main PLC
+Laser PLC
+# 3. Backup NC parameter
+SMD201
+SMD251
+SMD501
+SMD701
+SMD801
+PMD601
+SMD1001
+# 4. Backup appearance program
+Camera controller
+# 5. Backup laser program
+Laser 1001 controller
+# 6. Backup touch panel program
+Main TP
+Handy TP
+Laser handy TP
+# 7. Install trunking / terminal block cover
+Machine
+Control box (main)
+Preheat unit
+Control box (laser)
+# 8. Photo record
+Machine
+Control box
+Parameter setting TP
+# 9. Screw tightening verification
+Marking (white/yellow/red)
+# 10. Hazard labels
+Main breaker
+Control box (main)
+Control box (laser)`;
+let S={tpl:{'PS8 Molding Machine':PS8},rec:[],root:''},db,cur,locked=false;
+const $=q=>document.querySelector(q),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const today=()=>new Date().toLocaleDateString('en-CA');
+const str=v=>typeof v=='string'?v:'';
+function good(r){try{if(!Number.isFinite(r.id)||!Array.isArray(r.sec))return false;for(const k of['pno','type','sn','cust','ship','by','date','made','link'])r[k]=str(r[k]);for(const c of r.sec){c.n=str(c.n);c.link=str(c.link);c.photos=c.photos.filter(x=>/^data:image\/jpeg;base64,[\w+\/=]+$/.test(x));for(const x of c.items){x.n=str(x.n);x.note=str(x.note);x.link=str(x.link);x.photos=(Array.isArray(x.photos)?x.photos:[]).filter(p=>/^data:image\/jpeg;base64,[\w+\/=]+$/.test(p));if(!['ok','na'].includes(x.s))x.s=''}}return true}catch{return false}}
+async function*lines(f){const rd=f.stream().pipeThrough(new TextDecoderStream()).getReader();let buf=[];for(;;){const{value,done}=await rd.read();if(done)break;const p=value.split('\n');buf.push(p[0]);for(let i=1;i<p.length;i++){yield buf.join('');buf=[p[i]]}}yield buf.join('')}
+const parse=t=>t.split('\n').map(x=>x.trim()).filter(Boolean).reduce((a,l)=>{if(l[0]=='#')a.push({n:l.slice(1).trim(),items:[],photos:[],link:''});else{if(!a.length)a.push({n:'General',items:[],photos:[],link:''});a.at(-1).items.push({n:l,s:'',note:'',link:''})}return a},[]);
+function stat(r){const i=r.sec.flatMap(s=>s.items),na=i.filter(x=>x.s=='na').length,ok=i.filter(x=>x.s=='ok').length,t=i.length-na;return{ok,t,na,p:t?Math.round(ok/t*100):0,done:ok==t&&i.length>0}}
+let dirty=new Set(),tm;
+function save(r=cur){if(r){r.u=Date.now();dirty.add(r.id)}else dirty.add('meta');clearTimeout(tm);tm=setTimeout(flush,600)}
+let busy;
+function flush(){return busy||(busy=(async()=>{while(!locked&&db&&dirty.size){const ids=[...dirty].slice(0,20);ids.forEach(x=>dirty.delete(x));
+const err=await new Promise(done=>{try{const t=db.transaction('s','readwrite'),o=t.objectStore('s');for(const id of ids){if(id=='meta')o.put({tpl:S.tpl,root:S.root},'meta');else{const r=S.rec.find(x=>x.id==id);r?o.put(r,'r'+id):o.delete('r'+id)}}t.oncomplete=()=>done();t.onabort=()=>done(t.error?.name||'ralat')}catch(e){done(e.name)}});
+if(err){ids.forEach(x=>dirty.add(x));alert('Save failed ('+err+'). Export a backup now and check storage space.');break}}})().finally(()=>busy=null))}
+addEventListener('beforeunload',e=>{if(dirty.size||busy){flush();e.preventDefault();e.returnValue=''}});
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',flush);
+let E,sel,drafts={};
+function log(){cur=E=null;app.innerHTML=`<button class="big pri" data-a="add">+ New machine</button>${mb()>300?'<div class="box no">Photo storage at '+mb()+' MB; risk of browser crash. Export a backup to the server, then purge old records.</div>':''}${S.rec.length&&Date.now()-lastBak()>6048e5?'<div class="box no">No backup for over 7 days. <button data-a="data">Back up now</button></div>':''}<div class="box"><div class="row"><input id="q" placeholder="Search customer, serial no., type"><select id="f"><option value="">All statuses</option><option value="1">Complete</option><option value="0">Incomplete</option></select><button data-a="csv">Export log to Excel</button></div><div id="list"></div></div>`;list()}
+const mb=()=>Math.round(S.rec.reduce((a,r)=>a+r.sec.reduce((b,c)=>b+[c,...c.items].reduce((e,o)=>e+(o.photos||[]).reduce((d,p)=>d+p.length,0),0),0),0)/1e6);
+function add(){cur=E=null;app.innerHTML=`<div class="box"><h2>Step 1: select machine type</h2>${Object.keys(S.tpl).map(n=>`<button class="big" data-a="pick" data-v="${esc(n)}">${esc(n)}</button>`).join('')}<button class="big pri" data-a="etype" data-v="">+ New machine type</button></div>`}
+function pick(n){sel=n;E=null;app.innerHTML=`<div class="box"><h2>Step 2: register machine</h2><p>${esc(n)}</p><label>Project no. (new or existing)<input id="pno" list="pl" placeholder="e.g. PRJ-2027-001"></label><datalist id="pl">${[...new Set(S.rec.map(r=>r.pno).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist><label>Serial no.</label><input id="sn" placeholder="e.g. PS8-001">${S.rec.some(r=>r.type==n)?`<label>Copy checklist items from unit<select id="src"><option value="">No, use template</option>${S.rec.filter(r=>r.type==n).map(r=>`<option value="${r.id}">${esc([r.sn,r.pno].filter(Boolean).join(' / '))}</option>`).join('')}</select></label>`:''}<div class="row"><button class="pri" data-a="new">Start checklist</button><button data-a="add">Back</button></div></div>`;$('#pno').focus()}
+const opened=new Set();
+document.addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g&&!$('#q')?.value&&!$('#f')?.value)e.target.open?opened.add(g):opened.delete(g)},true);
+const norm=n=>n.toLowerCase().replace(/machine|mesin|\(copy\)/g,'').replace(/[^a-z0-9]/g,'');
+function dist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=c}return p[b.length]}
+function similar(a,b){const x=norm(a),y=norm(b),m=Math.min(x.length,y.length);return!!m&&(x==y||m>=3&&(x.includes(y)||y.includes(x))||m>=4&&dist(x,y)<=2)}
+const hint=()=>E.old?'':Object.keys(S.tpl).filter(k=>similar(E.name,k)).slice(0,3).map(k=>`<div class="box no"><p>Similar machine found: <b>${esc(k)}</b></p><div class="row"><button data-a="use" data-v="${esc(k)}">Register a unit under it</button><button data-a="clone" data-v="${esc(k)}">Copy its checklist (replaces items below)</button></div><label>Or continue to save this as a separate machine.</label></div>`).join('');
+function card(r){const x=stat(r);return`<div class="unit"><div class="row"><span style="flex:1"><b>${esc(r.sn)}</b><br><label>${esc([r.pno,r.cust].filter(Boolean).join(', '))}${r.ship?' Ship '+esc(r.ship):''}</label>${r.ship&&r.ship<today()&&!x.done?'<br><b class="no">Shipment overdue</b>':''}</span><b class="${x.done?'ok':'no'}">${x.p}%</b><button data-a="edit" data-v="${r.id}">Open</button></div><progress max="100" value="${x.p}"></progress></div>`}
+function list(){const q=$('#q').value.toLowerCase(),f=$('#f').value,all=S.rec.filter(r=>[r.type,r.sn,r.cust,r.pno].join(' ').toLowerCase().includes(q)&&(!f||+stat(r).done==+f));
+const names=[...new Set([...(q||f?[]:Object.keys(S.tpl)),...all.map(r=>r.type)])].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+$('#list').innerHTML=`<p>${all.length} units, ${all.filter(r=>stat(r).done).length} complete</p>`+(names.map(n=>{const u=all.filter(r=>r.type==n).sort((a,b)=>a.sn.localeCompare(b.sn,undefined,{numeric:true}));return`<details class="grp" data-g="${esc(n)}"${q||f||opened.has(n)?' open':''}><summary><b>${esc(n)}</b> <label>${u.length} units, ${u.filter(r=>stat(r).done).length} complete</label></summary>${u.slice(0,100).map(card).join('')}${u.length>100?'<p>First 100 shown. Use search.</p>':''}${Object.hasOwn(S.tpl,n)?`<button class="big" data-a="pick" data-v="${esc(n)}">+ Unit</button>`:''}</details>`}).join('')||'<p>No matching units.</p>')}
+function form(){const op=[...app.querySelectorAll('details[data-sec][open]')].map(d=>d.dataset.sec);
+app.innerHTML=`<div class="box"><h2>${esc(cur.type)}</h2><div class="grid">${[['pno','Project no.'],['sn','Serial no.'],['cust','Customer'],['ship','Ship date','date'],['by','Inspected by']].map(([k,l,t])=>`<label>${l}<input type="${t||'text'}" data-k="${k}" value="${esc(cur[k])}"></label>`).join('')}</div><p id="prog"></p><label>Export report</label><div class="row"><button class="pri file" data-a="xpdf">PDF</button><button class="pri file" data-a="xword">Word</button><button class="pri file" data-a="xexcel">Excel</button></div><button data-a="del">Delete record</button></div>`+
+cur.sec.map((c,i)=>`<details class="box" data-sec="${i}"${op.includes(''+i)?' open':''}><summary><b>${esc(c.n.replace(/^\d+\.\s*/,''))}</b> <span id="c${i}"></span></summary><div class="row"><button class="file" data-a="all" data-v="${i}">✔ Mark all</button></div>${c.items.map((x,j)=>{const k=`${i}-${j}`;return`<div class="item"><label class="chk"><input type="checkbox" data-s="${i}.${j}"${x.s=='ok'?' checked':''}${x.s=='na'?' disabled':''}><span>${esc(x.n)}</span></label><button data-a="cam" data-v="${k}" aria-label="Camera">📷</button><input type="file" accept="image/*" capture="environment" data-p="${k}" id="cf${k}" hidden><details class="more"><summary aria-label="Options">⋯${x.note?' •':''}</summary><label class="chk"><input type="checkbox" data-na="${i}.${j}"${x.s=='na'?' checked':''}>Not applicable</label><input data-k="sec.${i}.items.${j}.note" value="${esc(x.note)}" placeholder="Remarks"><label class="btn">Gallery<input type="file" accept="image/*" multiple data-p="${k}" hidden></label></details><div class="pics" id="g${k}">${gal(k)}</div></div>`}).join('')}<div id="g${i}">${gal(''+i)}</div><button data-a="extra" data-v="${i}">+ Item</button></details>`).join('');prog()}
+const slot=(r,k)=>{const[i,j]=k.split('-'),o=j===undefined?r.sec[i]:r.sec[i].items[j];o.photos||=[];return o};
+const gal=k=>slot(cur,k).photos.map((p,n)=>`<span class="ph"><img src="${p}" alt="Photo ${n+1}" loading="lazy"><button data-a="rm" data-v="${k}-${n}">Remove</button></span>`).join('');
+function prog(){cur.sec.forEach((c,i)=>{const a=c.items.filter(x=>x.s!='na');$('#c'+i).textContent=a.filter(x=>x.s=='ok').length+'/'+a.length});const s=stat(cur);$('#prog').innerHTML=`<b class="${s.done?'ok':'no'}">${s.ok}/${s.t} done (${s.p}%)</b><progress max="100" value="${s.p}"></progress>`}
+function tpl(){cur=E=null;app.innerHTML=`<div class="box"><h2>Machine templates</h2><p>Select a template to revise it. Existing checklists are not affected.</p>${Object.keys(S.tpl).map(n=>`<button class="big" data-a="etype" data-v="${esc(n)}">${esc(n)}</button>`).join('')}<button class="big pri" data-a="etype" data-v="">+ New template</button></div>`}
+const load=t=>parse(t).map(c=>({n:c.n,items:c.items.map(x=>x.n)}));
+function edit(){app.innerHTML=`<div class="box"><h2>${E.old?'Revise template':'New template'}</h2><label>Machine type<input data-e="name" value="${esc(E.name)}" placeholder="e.g. Trim & Form"></label><div id="sim">${hint()}</div>${E.old?'':`<label>Clone checklist from<select id="from"><option value="">Optional</option>${Object.keys(S.tpl).map(n=>`<option>${esc(n)}</option>`).join('')}</select></label>`}</div>`+E.sec.map((c,i)=>`<div class="box"><div class="row it"><input data-e="${i}" value="${esc(c.n)}" placeholder="Section title, e.g. PLC backup"><button data-a="dsec" data-v="${i}" aria-label="Remove section">✕</button></div>${c.items.map((x,j)=>`<div class="row it"><input data-e="${i}.${j}" value="${esc(x)}" placeholder="Check item"><button data-a="ditem" data-v="${i}.${j}" aria-label="Remove item">✕</button></div>`).join('')}<button data-a="aitem" data-v="${i}">+ Item</button> <details><summary>Bulk paste (from Excel)</summary><textarea id="p${i}" rows="6" placeholder="One item per line"></textarea><button data-a="paste" data-v="${i}">Import items</button></details></div>`).join('')+`<button class="big" data-a="asec">+ Section</button><button class="big pri" data-a="stpl">Save template</button><button class="big" data-a="cancel">Cancel</button>${E.old?'<button class="big" data-a="dup">Duplicate template</button><button data-a="dtype">Delete template</button>':''}`}
+function data(){cur=E=null;app.innerHTML=`<div class="box"><h2>Data backup</h2><p>Data is stored locally in this browser only. Export backups regularly and use them to transfer records between devices.</p><button class="pri" data-a="bak">Export backup</button><p><label>Merge backup (from another device)<input type="file" id="res" accept=".json"></label></p></div>`}
+const ART=!!window.claude?.use,lastBak=()=>{try{return+localStorage.bak||0}catch{return 0}};
+async function dl(name,parts,type){name=name.replace(/[\\/:*?"<>|]/g,'-');const data=new Blob([].concat(parts),{type});if(!ART){const l=document.createElement('a');l.href=URL.createObjectURL(data);l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000);return true}try{const d=await window.claude.use('downloads');if(!d)throw{code:'unavailable'};await d.save({filename:name,data});return true}catch(e){if(e.code!='declined')alert('Download failed ('+(e.code||'error')+'). Open this page in a browser and retry.');return false}}
+// in-page dialogs: preview viewers block confirm/prompt/alert
+function dlg(msg,o={}){return new Promise(done=>{$('#dlg')?.remove();const d=document.createElement('div');d.id='dlg';d.innerHTML=`<div class="box"><p>${esc(msg)}</p>${o.input?'<input>':''}<div class="row"><button class="pri" data-y>OK</button>${o.cancel?'<button data-n>Cancel</button>':''}</div></div>`;document.body.append(d);d.onclick=e=>{const y=e.target.closest('[data-y]');if(!y&&!e.target.closest('[data-n]'))return;const v=o.input?d.querySelector('input').value:true;d.remove();done(y?v:false)}})}
+const alert=m=>{dlg(m)},ask=m=>dlg(m,{cancel:1}),askText=m=>dlg(m,{cancel:1,input:1});
+const xe=v=>esc(String(v??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,''));
+const txt=s=>new TextEncoder().encode(s),HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const b64=u=>Uint8Array.from(atob(u.split(',')[1]),c=>c.charCodeAt(0));
+const CRC=[...Array(256).keys()].map(n=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+function zip(files){const out=[],dir=[];let off=0,dl_=0;const le=(...a)=>{const b=[];for(const[v,n]of a)for(let i=0;i<n;i++)b.push(v>>>8*i&255);return new Uint8Array(b)};
+for(const[name,data]of files){const d=typeof data=='string'?txt(HEAD+data):data,n=txt(name);let c=-1;for(const x of d)c=CRC[(c^x)&255]^(c>>>8);const m=[[20,2],[0,2],[0,2],[0,2],[33,2],[(c^-1)>>>0,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+out.push(le([0x04034b50,4],...m),n,d);dir.push(le([0x02014b50,4],[20,2],...m,[0,2],[0,2],[0,2],[0,4],[off,4]),n);off+=30+n.length+d.length;dl_+=46+n.length}
+return[...out,...dir,le([0x06054b50,4],[0,4],[files.length,2],[files.length,2],[dl_,4],[off,4],[0,2])]}
+const R='http://schemas.openxmlformats.org/',rels=a=>`<Relationships xmlns="${R}package/2006/relationships">${a.map(([id,type,t])=>`<Relationship Id="${id}" Type="${R}officeDocument/2006/relationships/${type}" Target="${t}"/>`).join('')}</Relationships>`;
+const types=o=>`<Types xmlns="${R}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpeg" ContentType="image/jpeg"/>${o.map(([p,t])=>`<Override PartName="${p}" ContentType="application/vnd.openxmlformats-officedocument.${t}+xml"/>`).join('')}</Types>`;
+function model(r){const s=stat(r),st=x=>x.s=='ok'?'Done':x.s=='na'?'N/A':'Open',secs=r.sec.map(c=>({n:c.n,rows:c.items.map(x=>[x.n,st(x),x.note,x.link||'']),ph:[...c.items.flatMap(x=>(x.photos||[]).map(p=>[x.n,p])),...c.photos.map(p=>[c.n,p])]}));
+return{title:r.type+': pre-shipment checklist',status:s.done?'RELEASED FOR SHIPMENT':'INCOMPLETE',info:[['Project no.',r.pno],['Serial no.',r.sn],['Customer',r.cust],['Ship date',r.ship],['Progress',`${s.ok}/${s.t} (${s.p}%), ${s.na} N/A`]],secs,sign:[['Inspected by',r.by],['Inspection date',r.date],['Approved by','']]}}
+const COLS=['Check item','Status','Remarks','Server link'];
+function sheet(name,rows,widths){const col=i=>String.fromCharCode(65+i);dl(name,zip([['[Content_Types].xml',types([['/xl/workbook.xml','spreadsheetml.sheet.main'],['/xl/worksheets/sheet1.xml','spreadsheetml.worksheet']])],['_rels/.rels',rels([['r1','officeDocument','xl/workbook.xml']])],['xl/workbook.xml',`<workbook xmlns="${R}spreadsheetml/2006/main" xmlns:r="${R}officeDocument/2006/relationships"><sheets><sheet name="Checklist" sheetId="1" r:id="r1"/></sheets></workbook>`],['xl/_rels/workbook.xml.rels',rels([['r1','worksheet','worksheets/sheet1.xml']])],['xl/worksheets/sheet1.xml',`<worksheet xmlns="${R}spreadsheetml/2006/main"><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>`<c r="${col(j)}${i+1}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`]]),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
+const pic=async u=>{const i=new Image();i.src=u;await i.decode();return i};
+async function word(r){const m=model(r),media=[],p=(t,b,z=20)=>`<w:p><w:r><w:rPr>${b?'<w:b/>':''}<w:sz w:val="${z}"/></w:rPr><w:t xml:space="preserve">${xe(t)}</w:t></w:r></w:p>`;
+const table=(rows,w,head)=>`<w:tbl><w:tblPr><w:tblW w:w="${w.reduce((a,b)=>a+b)}" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="single" w:sz="4" w:color="808080"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${w.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>${rows.map((row,i)=>`<w:tr>${row.map((v,j)=>`<w:tc><w:tcPr><w:tcW w:w="${w[j]}" w:type="dxa"/></w:tcPr>${p(v,head&&!i)}</w:tc>`).join('')}</w:tr>`).join('')}</w:tbl>`;
+let body=p(m.title,1,32)+p(m.status,1,28)+table(m.info,[2500,7000]);
+for(const s of m.secs){body+=p(s.n,1,24)+table([COLS,...s.rows],[3200,900,2400,3000],1);for(const[label,u]of s.ph){const i=await pic(u),n=media.push(b64(u)),k=Math.min(3600000/i.width,3600000/i.height),cx=Math.round(i.width*k),cy=Math.round(i.height*k);
+body+=p(label)+`<w:p><w:r><w:drawing><wp:inline><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Photo ${n}"/><a:graphic><a:graphicData uri="${R}drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${n}" name="Photo ${n}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="i${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}}
+body+=p('Sign-off',1,24)+table(m.sign,[2500,7000]);
+dl(`${r.sn}-checklist.docx`,zip([['[Content_Types].xml',types([['/word/document.xml','wordprocessingml.document.main']])],['_rels/.rels',rels([['r1','officeDocument','word/document.xml']])],['word/document.xml',`<w:document xmlns:w="${R}wordprocessingml/2006/main" xmlns:r="${R}officeDocument/2006/relationships" xmlns:wp="${R}drawingml/2006/wordprocessingDrawing" xmlns:a="${R}drawingml/2006/main" xmlns:pic="${R}drawingml/2006/picture"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000"/></w:sectPr></w:body></w:document>`],['word/_rels/document.xml.rels',rels(media.map((_,i)=>[`i${i+1}`,'image',`media/${i+1}.jpeg`]))],...media.map((d,i)=>[`word/media/${i+1}.jpeg`,d])]),'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
+function excel(r){const m=model(r);sheet(`${r.sn}-checklist.xlsx`,[[m.title],[m.status],...m.info,[],['Section',...COLS,'Photos'],...m.secs.flatMap(s=>s.rows.map((x,i)=>[s.n,...x,String((r.sec[m.secs.indexOf(s)].items[i].photos||[]).length)])),[],...m.sign],[34,32,10,30,50,8])}
+async function pdf(r){const m=model(r),W=1240,H=1754,M=80,pages=[];let c,g,y;
+const flushPage=()=>{if(c)pages.push(b64(c.toDataURL('image/jpeg',.85)))},page=()=>{flushPage();c=document.createElement('canvas');c.width=W;c.height=H;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle=g.strokeStyle='#000';y=M},need=h=>{if(y+h>H-M)page()};
+const wrap=(t,w)=>{const out=[''];for(const ch of String(t??'')){const l=out.at(-1);if(ch=='\n'||g.measureText(l+ch).width>w){const i=l.lastIndexOf(' ');if(i>0&&ch!='\n'){out[out.length-1]=l.slice(0,i);out.push(l.slice(i+1)+ch)}else out.push(ch=='\n'?'':ch)}else out[out.length-1]=l+ch}return out};
+const row=(cells,w,bold)=>{g.font=`${bold?'bold ':''}20px sans-serif`;const ls=cells.map((t,i)=>wrap(t,w[i]-16)),h=Math.max(...ls.map(l=>l.length))*26+14;need(h);g.font=`${bold?'bold ':''}20px sans-serif`;g.fillStyle='#000';let x=M;ls.forEach((l,i)=>{g.strokeRect(x,y,w[i],h);l.forEach((t,n)=>g.fillText(t,x+8,y+28+n*26));x+=w[i]});y+=h};
+const head=(t,z)=>{need(z*4);g.font=`bold ${z}px sans-serif`;for(const l of wrap(t,W-2*M)){y+=z+14;g.fillText(l,M,y)}y+=14};
+page();head(m.title,34);head(m.status,28);m.info.forEach(x=>row(x,[260,820]));
+for(const s of m.secs){head(s.n,24);row(COLS,[390,110,260,320],1);s.rows.forEach(x=>row(x,[390,110,260,320]));let n=0;y+=12;for(const[label,u]of s.ph){const i=await pic(u),k=Math.min(520/i.width,390/i.height);if(n%2==0)need(440);const x=M+(n%2)*550;g.drawImage(i,x,y,i.width*k,i.height*k);g.font='18px sans-serif';g.fillStyle='#000';g.fillText(label.slice(0,50),x,y+415);if(++n%2==0)y+=440}if(n%2)y+=440}
+need(360);head('Sign-off',24);m.sign.forEach(x=>row([x[0],x[1]+'\n\n'],[260,820]));flushPage();
+const out=[],off=[];let len=0;const put=v=>{const d=typeof v=='string'?txt(v):v;out.push(d);len+=d.length},obj=(n,dict,stream)=>{off[n]=len;put(`${n} 0 obj\n<<${dict}${stream?`/Length ${stream.length}`:''}>>\n`);if(stream){put('stream\n');put(stream);put('\nendstream\n')}put('endobj\n')};
+put('%PDF-1.4\n');obj(1,'/Type/Catalog/Pages 2 0 R');obj(2,`/Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>`${3+i*3} 0 R`).join(' ')}]`);
+pages.forEach((d,i)=>{const n=3+i*3;obj(n,`/Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R`);obj(n+1,'',txt('q 595 0 0 842 0 0 cm /I Do Q'));obj(n+2,`/Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode`,d)});
+const x=len,N=3+pages.length*3;put(`xref\n0 ${N}\n0000000000 65535 f \n${off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);dl(`${r.sn}-checklist.pdf`,out,'application/pdf')}
+const run=f=>f(cur).catch?.(()=>alert('Export failed. Retry in Chrome or on a PC.'));
+let cam;
+function camx(){cam?.stream?.getTracks().forEach(t=>t.stop());cam?.el.remove();cam=null}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&cam?.stream)camx()});
+async function camOpen(i){if(cam)return;if(ART||!navigator.mediaDevices?.getUserMedia)return $('#cf'+i).click();
+const el=document.createElement('div');el.id='cam';el.innerHTML='<video autoplay playsinline muted></video><p>Starting camera…</p><div class="row"><button class="pri" data-a="snap" disabled>Capture</button><button data-a="camx">Done</button></div>';document.body.append(el);const me=cam={el,i,r:cur,n:0};
+try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}}});if(cam!==me)return st.getTracks().forEach(t=>t.stop());me.stream=st;const v=el.querySelector('video');v.onloadedmetadata=()=>{el.querySelector('p').textContent='Ready';el.querySelector('[data-a=snap]').disabled=false};v.srcObject=st}
+catch(e){if(cam===me)el.innerHTML=`<p>Live camera unavailable (${esc(e.name)}). Allow camera access, or use the phone camera app.</p><div class="row"><label class="btn pri file">Open phone camera<input type="file" accept="image/*" capture="environment" data-p="${i}"></label><button data-a="camx">Close</button></div>`}}
+function snap(){const v=cam.el.querySelector('video'),k=Math.min(1,1400/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);slot(cam.r,cam.i).photos.push(c.toDataURL('image/jpeg',.8));save(cam.r);flush();$('#g'+cam.i).innerHTML=gal(cam.i);cam.el.querySelector('p').textContent=++cam.n+' photo(s) captured'}
+const act={cam:camOpen,camx,snap,log,tpl,data,add,pick,
+etype(n){cur=null;E=drafts[n]||(drafts[n]={old:n,name:n,sec:n?load(S.tpl[n]):[{n:'',items:['']}],back:!n});edit();scrollTo(0,0)},
+dup(){const old=E.old;E=drafts['']={old:'',name:E.name+' (copy)',sec:structuredClone(E.sec),back:false,ch:1};delete drafts[old];edit();scrollTo(0,0)},
+use(n){delete drafts[''];pick(n)},
+clone(n){E.sec=load(S.tpl[n]);E.ch=1;edit()},
+cancel(){delete drafts[E.old];tpl()},
+asec(){E.sec.push({n:'',items:['']});E.ch=1;edit()},
+aitem(i){E.sec[i].items.push('');E.ch=1;edit();$(`[data-e="${i}.${E.sec[i].items.length-1}"]`).focus()},
+paste(i){const n=$('#p'+i).value.split(/[\r\n\t]+/).map(x=>x.trim()).filter(Boolean);if(n.length){E.sec[i].items=E.sec[i].items.filter(x=>x.trim()).concat(n);E.ch=1;edit()}},
+async dsec(i){if(await ask('Remove this section?')){E.sec.splice(i,1);E.ch=1;edit()}},
+ditem(v){const[i,j]=v.split('.');E.sec[i].items.splice(j,1);E.ch=1;edit()},
+async dtype(){if(Object.keys(S.tpl).length<2)return alert('At least one template is required.');if(await ask('Delete template '+E.old+'? Machine records are retained.')){delete S.tpl[E.old];delete drafts[E.old];save(null);tpl()}},
+async extra(i){const n=(await askText('Additional check item for this unit')||'').trim();if(n){cur.sec[i].items.push({n,s:'',note:'',link:''});save();form()}},
+async new(){const type=sel,sn=$('#sn').value.trim(),pno=$('#pno').value.trim();if(!pno)return alert('Enter the project number.');if(!sn)return alert('Enter the serial number.');if(S.rec.some(r=>r.sn.toLowerCase()==sn.toLowerCase()&&r.type==type)&&!await ask('Serial number already exists. Create anyway?'))return;cur={id:Date.now(),type,sn,pno,cust:'',ship:'',by:'',date:today(),made:today(),link:'',sec:parse(S.tpl[type])};const src=S.rec.find(r=>r.id==$('#src')?.value);if(src)cur.sec=src.sec.map(c=>({n:c.n,link:'',photos:[],items:c.items.map(x=>({n:x.n,s:'',note:'',link:''}))}));S.rec.unshift(cur);save();form()},
+edit(v){cur=S.rec.find(r=>r.id==v);form();scrollTo(0,0)},
+async del(){if(await ask('Delete record '+cur.sn+'?')){S.rec=S.rec.filter(r=>r!=cur);save();log()}},
+async rm(v){const a=v.split('-'),n=+a.pop(),k=a.join('-');if(await ask('Remove this photo?')){slot(cur,k).photos.splice(n,1);save();$('#g'+k).innerHTML=gal(k)}},
+all(i){cur.sec[i].items.forEach((x,j)=>{if(x.s!='na'){x.s='ok';$(`[data-s="${i}.${j}"]`).checked=true}});cur.date=today();save();prog()},
+xpdf(){run(pdf)},xword(){run(word)},xexcel(){try{excel(cur)}catch{alert('Export failed.')}},
+csv(){sheet('machine-log-'+today()+'.xlsx',[['Project no.','Serial no.','Type','Customer','Ship date','Inspected by','Done %','Status','Server link'],...S.rec.map(r=>[r.pno,r.sn,r.type,r.cust,r.ship,r.by,String(stat(r).p),stat(r).done?'Complete':'Incomplete',r.link||''])],[16,16,28,20,14,18,8,12,50])},
+stpl(){const n=E.name.trim(),clean=x=>x.replace(/^[#\s]+/,'').trim(),sec=E.sec.map((c,i)=>({n:c.n.trim()||'Section '+(i+1),items:c.items.map(clean).filter(Boolean)})).filter(c=>c.items.length);
+if(n=='__proto__')return alert('Invalid name.');if(!n||!sec.length)return alert('Enter a machine type and at least one item.');if(Object.keys(S.tpl).some(k=>k!=E.old&&k.toLowerCase()==n.toLowerCase()))return alert('Name already in use.');if(E.old&&E.old!=n){delete S.tpl[E.old];S.rec.filter(r=>r.type==E.old).forEach(r=>{r.type=n;save(r)})}S.tpl[n]=sec.map(c=>['# '+c.n,...c.items].join('\n')).join('\n');delete drafts[E.old];save(null);E.back?pick(n):tpl()},
+async bak(){try{if(await dl('checklist-backup-'+today()+'.json',[{v:2,tpl:S.tpl,root:S.root},...S.rec].map(x=>JSON.stringify(x)+'\n'),'application/json'))localStorage.bak=Date.now()}catch{alert('Backup failed. Close other applications or retry on a PC.')}}};
+document.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;act[a](b.dataset.v)};
+document.oninput=e=>{const t=e.target,d=t.dataset.s||t.dataset.na;if(cur&&d){const[i,j]=d.split('.'),x=cur.sec[i].items[j];x.s=t.checked?(t.dataset.s?'ok':'na'):'';if(t.dataset.na){const c=$(`[data-s="${d}"]`);c.checked=false;c.disabled=t.checked}cur.date=today();save();prog();return}if(E&&t.dataset.e){const[a,b]=t.dataset.e.split('.');E.ch=1;if(a=='name'){E.name=t.value;$('#sim').innerHTML=hint()}else if(b===undefined)E.sec[a].n=t.value;else E.sec[a].items[b]=t.value;return}if(t.id=='q'||t.id=='f')return list();if(!cur||!t.dataset.k)return;const p=t.dataset.k.split('.'),k=p.pop();p.reduce((o,x)=>o[x],cur)[k]=t.value;save();if(k=='s')prog()};
+document.onchange=async e=>{const t=e.target;
+if(t.id=='from'&&t.value){E.sec=load(S.tpl[t.value]);E.ch=1;edit()}
+if(t.dataset.p){const r=cur,i=t.dataset.p,files=[...t.files];t.value='';if(t.closest('#cam'))camx();for(const f of files){try{const b=await createImageBitmap(f),k=Math.min(1,1400/Math.max(b.width,b.height)),v=document.createElement('canvas');v.width=b.width*k;v.height=b.height*k;v.getContext('2d').drawImage(b,0,0,v.width,v.height);b.close();slot(r,i).photos.push(v.toDataURL('image/jpeg',.8));save(r);if(cur==r)$('#g'+i).innerHTML=gal(i)}catch{alert('Unreadable image: '+f.name)}}flush()}
+if(t.id=='res'&&t.files[0]){try{let d,bad=0;for await(const l of lines(t.files[0])){if(!l.trim())continue;const x=JSON.parse(l);if(!d){if(!x.tpl)throw 0;d={tpl:x.tpl,root:str(x.root),rec:[]};for(const r of x.rec||[])good(r)?d.rec.push(r):bad++}else good(x)?d.rec.push(x):bad++}
+if(!d)throw 0;if(!await ask('Merge '+d.rec.length+' records'+(bad?' ('+bad+' corrupt, skipped)':'')+'? Latest revision wins.'))return;
+for(const r of d.rec){const n=S.rec.findIndex(x=>x.id==r.id);if(n<0)S.rec.push(r);else if((r.u||0)>(S.rec[n].u||0))S.rec[n]=r;else continue;save(r)}S.rec.sort((a,b)=>b.id-a.id);S.tpl={...S.tpl,...d.tpl};S.root=S.root||d.root||'';save(null);app.textContent='Saving. Do not close…';await flush();log()}catch{alert('Invalid backup file.')}}};
+function start(){const q=indexedDB.open('checklist-mesin',1);
+q.onupgradeneeded=()=>q.result.createObjectStore('s');
+q.onerror=()=>{log();alert('Storage unavailable. Data will not be saved.')};
+q.onsuccess=()=>{db=q.result;navigator.storage?.persist?.();const o=db.transaction('s').objectStore('s'),k=o.getAllKeys(),v=o.getAll();
+o.transaction.oncomplete=()=>{let old;k.result.forEach((key,n)=>{const x=v.result[n];if(key=='db')old=x;else if(key=='meta')Object.assign(S,x);else if(good(x))S.rec.push(x)});
+if(old){S=old;S.rec.forEach(r=>dirty.add(r.id));dirty.add('meta');flush();db.transaction('s','readwrite').objectStore('s').delete('db')}S.rec.sort((a,b)=>b.id-a.id);log()};
+o.transaction.onabort=()=>{locked=true;log();alert('Existing data unreadable. Saving disabled.')}};}
+if(navigator.locks)navigator.locks.request('checklist-mesin',{ifAvailable:true},l=>{if(!l){app.textContent='System already open in another tab. Use that tab, or close it and reload.';document.querySelector('header .row').remove();return}start();return new Promise(()=>{})});else start();
+</script></body></html>
